@@ -12,14 +12,14 @@ drwxr-xr-x@ 200 jappleseed  staff   6.3K 31 Mar 11:09 Tags
 ### GarageBand
 When GarageBand is launched for the first time after a fresh install and deployment of audio content, it is recommended that users click the Loops icon (screenshot below) to trigger an indexing of the deployed loops.
 
-![Loops icon](https://github.com/carlashley/loopdown/blob/master/wiki/content/images/loops.png)
+![Loops icon](https://github.com/carlashley/loopdown/blob/main/wiki/content/images/loops.png)
 
 To re-index the loops manually, see [this Apple support article](https://support.apple.com/en-us/HT201368).
 
 ## Logic Pro X
 When Logic Pro X is launched for the first time, the loop index process _might_ be triggered automatically. Click the Loops icon will trigger an indexing of the deployed loops the first time the Loops browser is opened if the index has not already been done.
 
-![Loops icon](https://github.com/carlashley/loopdown/blob/master/wiki/content/images/loops.png)
+![Loops icon](https://github.com/carlashley/loopdown/blob/main/wiki/content/images/loops.png)
 
 To re-index the loops manually, see [this Apple support article](https://support.apple.com/en-us/HT201368).
 

@@ -11,6 +11,8 @@ When this managed deployment mode is called and no configuration data exists, a 
 - installs modern content packs to `/Users/Shared/Logic Pro Library.bundle`
 
 # Payloads
+Target the `com.github.carlashley.loopdown` preference domain for MDM deployed profiles; if using DDM or you do not have an MDM and can deploy a Property List file through alternative means, ensure `/Library/Managed Preferences/com.github.carlashley.loopdown.plist` exists with applicable keys and values.
+
 ```
 apps:
   type: [String]

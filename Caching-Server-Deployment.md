@@ -1,28 +1,12 @@
-To deploy packages using a local Caching Server, the `--cache-server http://example.org:51000` argument must be provided with the `-i/--install` argument.
+# Caching Server Deployment
+If your network has an Apple Cache server, `loopdown` can use this to help facilitate quicker deployment of the content packs.
 
-To determine the correct URL for the Caching Server that the target computer would use, run:
-- `AssetCacheLocatorUtil 2>&1 | awk '/guid / { gsub(",", "", $4); print $4}' | uniq` (any Mac machine running macOS 10.12 or newer).
-- `sudo serveradmin fullstatus caching | awk '/:Port = / {print $NF}'` (on the Mac machine with the Server app running).
+The supported modes are either auto-discovery of the caching server, or by providing the specific caching server address.
 
-The `-s/--silent` flag suppresses all (or almost all) of the output that is sent to `stdout`.
+The auto-discovery mode is flagged slightly differently depending on whether the Python or Swift version of `loopdown` is used, so please see `loopdown deploy -h` for specific arguments.
 
-**NOTE:** When using `-a/--apps`, the app selected from the `garageband, logicpro, mainstage` options _must_ be installed. If an app is not installed, it will be skipped.
+When the auto-discovery mode is used, a best-effort approach is made to detect the caching server, if no server can be found or there is ambiguous/missing data, the deployment mode reverts to using the Apple servers directly. The caching server must be discoverable by `AssetCacheLocatorUtil` in order for the auto-discovery mode to work.
 
-### Examples:
-To deploy _mandatory_ packages for _any_ of the audio applications installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./loopdown --install -a all --cache-server https://example.org:51000 -m
-```
+You can provide the specific server address (as `http://ip_address:port`, for example: `http://10.10.10.10:45683`); please see `loopdown deploy -h` for the specific details.
 
-To deploy _mandatory_ and _optional_ packages for Logic Pro X installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./loopdown --install -a logicpro --cache-server https://example.org:51000 -m -o
-```
-
-To deploy _mandatory_ and _optional_ packages for Logic Pro X and MainStage installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./loopdown --install -a logicpro mainstage --cache-server https://example.org:51000 -m -o
-```
-
-### Help:
-Use `./loopdown -h` to display the help message.
+To find the correct IP address and port to use for the manually specified caching server, please use `AssetCacheLocatorUtil` on a Mac and note the details are reported in the output of that command.

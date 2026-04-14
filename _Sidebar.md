@@ -10,4 +10,4 @@
   * [Direct Deployment](Direct-Deployment)
   * [Caching Server Deployment](Caching-Server-Deployment)
   * [Local Mirror Deployment](Local-Mirror-Deployment)
-* [Loop Indexes](Loop-Indexes)
+  * [Managed Deployment](Managed-Deployment)

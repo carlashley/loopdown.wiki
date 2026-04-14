@@ -2,6 +2,8 @@
 * [About](Home)
 * [Privacy Preferences](PPPCP)
 * [About the Packages](About-the-Audio-Content-Packages)
+  * [Legacy Apps](Legacy-Apps)
+  * [Modern Apps](Modern-Apps)
 * [Requirements](Requirements)
 * [Downloading Content](Downloading-Packages)
 * [Deployment](Deployment)

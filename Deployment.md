@@ -1,4 +1,4 @@
-## Deployment methods
+# Deployment methods
 Deploying Apple's audio content packages with this tool can be done one of several ways:
 1. [Direct from Apple](Direct-Deployment)
 1. [Caching Server](Caching-Server-Deployment)
@@ -14,7 +14,7 @@ This deployment method will, like the direct method, pull content from the Apple
 ## Local Mirror Deployment
 This deployment method relies on having the content packs downloaded and then hosted on a local server (HTTPS only); the `loopdown download` argument can be used to download the content with the same directory structure as the original source, which can then be copied as is to the server. See `loopdown download -h` and `loopdown deploy -h` for more information.
 
-## Modern Logic Pro (v12+) and MainStage (v4+) Notes
+# Modern Logic Pro (v12+) and MainStage (v4+) Notes
 With the release of Logic Pro 12.x and MainStage 4.x, deployment methods have changed.
 
 It is no longer possible to remove the Mac App Store receipt file from the app bundle and re-package it for distribution as the apps will check for a valid app store purchase. The recommended distribution method is to use Volume Purchasing and MDM app distribution.
@@ -30,6 +30,9 @@ One of the suggested methods of handling this `.bookmark` file is to create a La
 
 It is also advised to inhibit the ability to delete the bundle directory (and contents) to stop users accidentally or deliberately removing content.
 
+## Keeping Content Updated
+After any future updates of Logic Pro 12.x and/or MainStage 4.x, it may be necessary to re-run `loopdown deploy` with the `-f/--force` flag as at present time, there is no known way to determine which content needs updating if it has already been installed.
 
-### Special Thanks
+
+# Special Thanks
 Thanks to ElliotD from the MacAdmins musicsupport channel for the discovery of the bundle file, the bookmark, and how to migrated the content and bookmark to a shared location for deploying in a 1:many scenario.

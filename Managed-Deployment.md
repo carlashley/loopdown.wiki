@@ -9,3 +9,75 @@ When this managed deployment mode is called and no configuration data exists, a 
 - default to deploying only the essential/core content for apps
 - default to using `-c/--cache-server auto` if no mirror server or caching server is provided
 - installs modern content packs to `/Users/Shared/Logic Pro Library.bundle`
+
+# Payloads
+```
+apps:
+  type: [String]
+  default: []        # empty = all installed apps
+  values: garageband, logicpro, mainstage
+
+essential:
+  type: Bool
+  default: true      # inferred true when essential, core, and optional are all absent
+  # Selects essential content packages (ecp* — Logic Pro 12+ / MainStage 4+ only).
+
+core:
+  type: Bool
+  default: true      # inferred true when essential, core, and optional are all absent
+  # Selects core content packages (ccp*; equivalent to required for legacy apps).
+
+optional:
+  type: Bool
+  default: false
+
+appPolicies:
+  type: [{app: String, essential: Bool, core: Bool, optional: Bool}]
+  default: []        # empty = use top-level flags for all apps
+  # Per-app overrides. Apps not listed fall back to the top-level flags.
+  # Example:
+  #   - app: logicpro
+  #     essential: true
+  #     core: true
+  #     optional: false
+  #   - app: garageband
+  #     essential: false
+  #     core: true
+  #     optional: true
+
+forceDeploy:
+  type: Bool
+  default: false
+
+skipSignatureCheck:
+  type: Bool
+  default: false
+
+logLevel:
+  type: String
+  default: info
+  values: debug, info, notice, warning, error, critical
+
+cacheServer:
+  type: String
+  default: auto      # inferred when both cacheServer and mirrorServer are absent
+  values: auto, http://host:port
+
+mirrorServer:
+  type: String
+  default: ~         # absent; overrides cacheServer when present
+  values: https://host
+
+dryRun:
+  type: Bool
+  default: false     # also overridable by --dry-run CLI flag
+
+quietRun:
+  type: Bool
+  default: false
+
+libraryDest:
+  type: String
+  default: /Users/Shared/Logic Pro Library.bundle
+  # Destination directory for modern Logic Pro 12+ and MainStage 4+ content.
+```

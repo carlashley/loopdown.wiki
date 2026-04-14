@@ -1,5 +1,5 @@
 # Managed Deployment via MDM or DDM
-The Swift version of `loopdown` supports (in theory) an MDM profile targeting the `com.github.carlashley.loopdown` domain as a configuration of which content and apps to deploy content for.
+The Swift version of `loopdown` supports (in theory) an MDM profile targeting the `com.github.carlashley.loopdown` domain as a configuration of which content and apps to deploy content for. Please note that this is considered an experimental feature.
 
 This managed deployment mode must be invoked using `loopdown deploy --managed` - see `loopdown deploy -h` for more information.
 
@@ -9,6 +9,9 @@ When this managed deployment mode is called and no configuration data exists, a 
 - default to deploying only the essential/core content for apps
 - default to using `-c/--cache-server auto` if no mirror server or caching server is provided
 - installs modern content packs to `/Users/Shared/Logic Pro Library.bundle`
+
+## Targeted Deployments
+The managed deployment mode supports more nuanced deployment arguments, for example, if you want to deploy GarageBand and the modern Logic Pro, you can deploy just the core content for GarageBand and just the essential content packs for Logic Pro 12+. See the `appPolicies` section of the Payloads documentation below.
 
 # Payloads
 Target the `com.github.carlashley.loopdown` preference domain for MDM deployed profiles; if using DDM or you do not have an MDM and can deploy a Property List file through alternative means, ensure `/Library/Managed Preferences/com.github.carlashley.loopdown.plist` exists with applicable keys and values.

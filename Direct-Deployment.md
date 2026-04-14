@@ -1,26 +1,8 @@
-To deploy packages directly from Apple simply run `./loopdown --install --app [app]`
+# Direct Deployment
+Deploying the content packs directly from Apple is the standard mode that `loopdown` will operate in when using the `loopdown deploy` command.
 
-If the `-a/--apps` argument is not specified, the default behaviour is to install packages for _any_ of the audio applications that are installed.
+When `loopdown deploy` is run, you will need to provide at least one of (or more) either `-e/--essential`, `-r/--core`, or `-o/--optional` to indicate which content should be installed.
 
-The `-s/--silent` flag suppresses all (or almost all) of the output that is sent to `stdout`.
+If the `-a/--app` argument is not provided along with either one (or more) of either `garageband`, `logicpro`, or `mainstage`, the deployment mode will target any and all of those apps that have been installed.
 
-**NOTE:** When using `-a/--apps`, the app selected from the `garageband, logicpro, mainstage` options _must_ be installed. If an app is not installed, it will be skipped.
-
-### Examples:
-To deploy _mandatory_ packages for _any_ of the audio applications installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./loopdown --install -a all -m
-```
-
-To deploy _mandatory_ and _optional_ packages for Logic Pro X installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./loopdown --install -a logicpro -m -o
-```
-
-To deploy _mandatory_ and _optional_ packages for Logic Pro X and MainStage installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./loopdown --install -a logicpro mainstage -m -o
-```
-
-### Help:
-Use `./loopdown -h` to display the help message.
+The command will need to be run with `sudo` or it will fail.

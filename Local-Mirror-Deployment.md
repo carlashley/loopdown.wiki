@@ -1,30 +1,8 @@
-To deploy packages using a local HTTP/HTTPS mirror, you can use `.loopdown --install --pkg-server [mirror]`.
+# Local Mirror
+Content can be downloaded for creating your own mirror (to improve speed). To ensure clients can correctly access any mirrored content, the download process will replicate the paths of the `audiocontentdownload.apple.com` host.
 
-When deploying from a local HTTP/HTTPS mirror, the folder path on the local server _must_ mirror the same folder structure that the Apple `audiocontentdownload` servers use. This folder path is represented below:
-- `lp10_ms3_content_2013/*.pkg`
-- `lp10_ms3_content_2016/*.pkg`
+A new requirement in `loopdown` is that all traffic must be HTTPS, therefore the local mirror must support HTTPS.
 
-The easiest way to do this is to create a mirror using the instructions found on the [Downloading Packages](Downloading-Packages) wiki page, and then copy the relevant folders to the HTTPS mirror path.
+When adding this content to your local HTTPS mirror, you must ensure the directory structure remains identical.
 
-
-The `-s/--silent` flag suppresses all (or almost all) of the output that is sent to `stdout`.
-
-
-### Examples:
-To deploy _mandatory_ packages for _any_ of the audio applications installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./appleloops --install -a all --pkg-server https://example.org/appleloops -m
-```
-
-To deploy _mandatory_ and _optional_ packages for Logic Pro X installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./appleloops --install -a logicpro --pkg-server https://example.org/appleloops -m -o
-```
-
-To deploy _mandatory_ and _optional_ packages for Logic Pro X and MainStage installed on the target system:
-```
-jappleseed@infiniteloop:~ # ./appleloops --install -a logicpro mainstage --pkg-server https://example.org/appleloops -m -o
-```
-
-### Help:
-Use `./loopdown -h` to display the help message.
+Use the `download` method (see `loopdown download -h` for more information) to create a local copy of the content for publishing to your own HTTPS mirror.

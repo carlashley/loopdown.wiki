@@ -13,3 +13,23 @@ This deployment method will, like the direct method, pull content from the Apple
 
 ## Local Mirror Deployment
 This deployment method relies on having the content packs downloaded and then hosted on a local server (HTTPS only); the `loopdown download` argument can be used to download the content with the same directory structure as the original source, which can then be copied as is to the server. See `loopdown download -h` and `loopdown deploy -h` for more information.
+
+## Modern Logic Pro (v12+) and MainStage (v4+) Notes
+With the release of Logic Pro 12.x and MainStage 4.x, deployment methods have changed.
+
+It is no longer possible to remove the Mac App Store receipt file from the app bundle and re-package it for distribution as the apps will check for a valid app store purchase. The recommended distribution method is to use Volume Purchasing and MDM app distribution.
+
+After content has been deployed to a centralized location (`loopdown` defaults to deploying it into `/Users/Shared/Logic Pro Library.bundle`), a bookmark from each user account (`~/Library/Application Support/com.apple.musicapps.content/Logic Pro Library.bookmark`) will need to be copied to the relevant `.bundle` file to ensure that the installed content packs can be discovered when the apps are launched by the user.
+
+For example, if the content packs have been deployed to `/Users/Shared/Logic Pro Library.bundle`:
+```
+[jappleseed@infiniteloop]: /bin/cp ~/Library/Application Support/com.apple.musicapps.content/Logic Pro Library.bookmark /Users/Shared/Logic Pro Bundle.bundle/
+```
+
+One of the suggested methods of handling this `.bookmark` file is to create a LaunchAgent that copies the file during the user login process to the relevant directory.
+
+It is also advised to inhibit the ability to delete the bundle directory (and contents) to stop users accidentally or deliberately removing content.
+
+
+### Special Thanks
+Thanks to ElliotD from the MacAdmins musicsupport channel for the discovery of the bundle file, the bookmark, and how to migrated the content and bookmark to a shared location for deploying in a 1:many scenario.
